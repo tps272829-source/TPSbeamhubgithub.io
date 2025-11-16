@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tpsbeamhub — BeamNG Mods</title>
+  <meta name="description" content="Tpsbeamhub — Download BeamNG mods: cars, maps, and more." />
+
+  <!-- Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0b0f12;
+      --card:#0f1417;
+      --muted:#9aa4ad;
+      --accent:#7c5cff;
+      --glass: rgba(255,255,255,0.03);
+      --radius:14px;
+      --max-width:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;
+      background:linear-gradient(180deg,#050607 0%, var(--bg) 100%);
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:32px;
+      display:flex;
+      justify-content:center;
+    }
+    .container{width:100%;max-width:var(--max-width)}
+
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+    .brand{display:flex;align-items:center;gap:14px}
+    .logo{width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#34d4ff);display:flex;align-items:center;justify-content:center;font-weight:800;color:#071225}
+    .brand h1{font-size:18px;margin:0}
+    .brand p{margin:0;font-size:12px;color:var(--muted)}
+
+    nav{display:flex;gap:12px;align-items:center}
+    .btn{background:var(--glass);border:1px solid rgba(255,255,255,0.04);padding:8px 12px;border-radius:10px;color:inherit;font-weight:600;cursor:pointer}
+    .btn.ghost{background:transparent}
+
+    .hero{display:flex;gap:20px;align-items:center;margin-bottom:24px}
+    .hero-left{flex:1}
+    .hero h2{margin:0;margin-bottom:8px;font-size:28px}
+    .hero p{margin:0;color:var(--muted)}
+
+    .search-bar{margin-top:14px;display:flex;gap:8px}
+    .search-bar input{flex:1;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    .filters{display:flex;gap:8px;align-items:center}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:18px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border-radius:12px;padding:12px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 6px 18px rgba(2,6,10,0.6)}
+    .thumb{height:140px;border-radius:10px;background:linear-gradient(180deg,#111418,#0b0f12);display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700;margin-bottom:10px;overflow:hidden}
+    .meta{display:flex;justify-content:space-between;align-items:center}
+    .meta h3{margin:0;font-size:15px}
+    .meta span{font-size:12px;color:var(--muted)}
+    .tags{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
+    .tag{font-size:11px;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.02)}
+
+    .card .actions{display:flex;gap:8px;margin-top:10px}
+    .download{flex:1;padding:10px;border-radius:10px;background:linear-gradient(90deg,var(--accent),#34d4ff);color:#071225;border:none;font-weight:700;cursor:pointer}
+    .preview{padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;cursor:pointer}
+
+    footer{margin-top:28px;padding:18px;border-radius:12px;background:transparent;border:1px solid rgba(255,255,255,0.03);display:flex;justify-content:space-between;align-items:center}
+
+    /* modal */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(2,6,10,0.6);display:none;align-items:center;justify-content:center;padding:24px}
+    .modal{width:100%;max-width:880px;background:var(--card);border-radius:12px;padding:18px}
+    .modal .row{display:flex;gap:12px}
+    .modal .col{flex:1}
+
+    /* responsive tweaks */
+    @media (max-width:720px){
+      .hero{flex-direction:column;align-items:flex-start}
+      header{flex-direction:column;align-items:flex-start;gap:12px}
+    }
+
+    /* small util */
+    .small{font-size:13px;color:var(--muted)}
+
+    /* badge */
+    .badge{background:rgba(255,255,255,0.03);padding:6px 8px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);font-weight:700}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">TB</div>
+        <div>
+          <h1>Tpsbeamhub</h1>
+          <p class="small">Community mods, curated for BeamNG</p>
+        </div>
+      </div>
+
+      <nav>
+        <button class="btn ghost" onclick="openUpload()">Upload Mod</button>
+        <a class="btn" href="#about">About</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-left">
+        <h2>Download quality BeamNG mods — cars, maps, content packs</h2>
+        <p class="small">Handy previews, direct downloads, and simple install instructions. Replace links with your hosted mod files.</p>
+
+        <div class="search-bar">
+          <input id="search" placeholder="Search mods, vehicles, authors..." oninput="renderGrid()" />
+          <div class="filters">
+            <select id="typeFilter" onchange="renderGrid()" class="btn">
+              <option value="all">All types</option>
+              <option value="car">Cars</option>
+              <option value="map">Maps</option>
+              <option value="pack">Packs</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div style="min-width:220px;text-align:right">
+        <div class="badge">Dark theme</div>
+        <p class="small" style="margin-top:8px">Ready to deploy on GitHub Pages or any static host.</p>
+      </div>
+    </section>
+
+    <main>
+      <div id="grid" class="grid" aria-live="polite"></div>
+
+      <footer>
+        <div class="small">© <strong>Tpsbeamhub</strong> — Built with ❤️ for BeamNG</div>
+        <div class="small">Deploy: GitHub Pages • Netlify • Vercel</div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Modal backdrop -->
+  <div id="modalBack" class="modal-backdrop" onclick="closeModal(event)">
+    <div class="modal" role="dialog" aria-modal="true" onclick="event.stopPropagation()">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <h3 id="modalTitle" style="margin:0">Preview</h3>
+        <button class="btn" onclick="closeModal(event)">Close</button>
+      </div>
+      <div class="row">
+        <div class="col">
+          <div id="modalImage" style="height:260px;border-radius:10px;background:linear-gradient(180deg,#111418,#0b0f12);display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700;margin-bottom:10px">Image preview</div>
+          <p id="modalDesc" class="small">Mod description goes here.</p>
+        </div>
+        <div class="col">
+          <p class="small"><strong>Author:</strong> <span id="modalAuthor"></span></p>
+          <p class="small"><strong>Type:</strong> <span id="modalType"></span></p>
+          <div style="margin-top:18px;display:flex;gap:8px">
+            <a id="modalDownload" class="download" href="#" download>Download</a>
+            <button class="preview" onclick="openInNew()">Open in new tab</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // SAMPLE DATA
+    // Replace the `download` URLs with your real hosted files (GitHub Releases, Google Drive direct links, Mega, etc.)
+    const mods = [
+      {
+        id: 'tps-car-001',
+        title: 'TP-01 Veloce (Car)',
+        type: 'car',
+        author: 'TpsCreator',
+        thumb: 'TP-01 Veloce',
+        desc: 'A lightweight sports car mod with realistic handling. Install: unzip into Documents/BeamNG.drive/mods',
+        download: '#replace-with-download-link-1'
+      },
+      {
+        id: 'tps-map-001',
+        title: 'Tps Highlands (Map)',
+        type: 'map',
+        author: 'MapMaster',
+        thumb: 'Highlands Map Preview',
+        desc: 'Open-world map with varied terrain and landmarks.',
+        download: '#replace-with-download-link-2'
+      },
+      {
+        id: 'tps-pack-001',
+        title: 'TP Vehicle Pack Vol.1',
+        type: 'pack',
+        author: 'Various',
+        thumb: 'Vehicle Pack',
+        desc: 'Collection of 3 tuned cars and liveries.',
+        download: '#replace-with-download-link-3'
+      }
+    ];
+
+    // RENDER GRID
+    function renderGrid(){
+      const q = document.getElementById('search').value.toLowerCase().trim();
+      const type = document.getElementById('typeFilter').value;
+      const grid = document.getElementById('grid');
+      grid.innerHTML = '';
+
+      const filtered = mods.filter(m => {
+        const inType = (type === 'all') || (m.type === type);
+        const inQuery = [m.title, m.author, m.desc, m.type].join(' ').toLowerCase().includes(q);
+        return inType && inQuery;
+      });
+
+      if(filtered.length === 0){
+        grid.innerHTML = '<div class="small" style="padding:18px;background:var(--card);border-radius:12px;border:1px solid rgba(255,255,255,0.03)">No mods found. Add mods to the <code>mods</code> array in the HTML file to show them here.</div>';
+        return;
+      }
+
+      for(const m of filtered){
+        const div = document.createElement('div');
+        div.className = 'card';
+        div.innerHTML = `
+          <div class="thumb" role="img" aria-label="${escapeHtml(m.title)}">${escapeHtml(m.thumb)}</div>
+          <div class="meta">
+            <h3>${escapeHtml(m.title)}</h3>
+            <span class="small">${escapeHtml(m.author)}</span>
+          </div>
+          <div class="tags">
+            <div class="tag">${escapeHtml(m.type)}</div>
+            <div class="tag">ID: ${escapeHtml(m.id)}</div>
+          </div>
+          <div class="actions">
+            <button class="download" onclick="startDownload('${m.download}')">Download</button>
+            <button class="preview" onclick='openModal(${JSON.stringify(m)})'>Preview</button>
+          </div>
+        `;
+        grid.appendChild(div);
+      }
+    }
+
+    // Download handler (opens in new tab so hosts like GitHub or Mega can be used)
+    function startDownload(url){
+      if(!url || url.startsWith('#')){
+        alert('This mod does not have a download link yet. Replace the `download` field in the mods array with a real link.');
+        return;
+      }
+      window.open(url, '_blank');
+    }
+
+    // Modal
+    function openModal(m){
+      document.getElementById('modalBack').style.display = 'flex';
+      document.getElementById('modalTitle').innerText = m.title;
+      document.getElementById('modalImage').innerText = m.thumb;
+      document.getElementById('modalDesc').innerText = m.desc;
+      document.getElementById('modalAuthor').innerText = m.author;
+      document.getElementById('modalType').innerText = m.type;
+      const dl = document.getElementById('modalDownload');
+      dl.href = m.download;
+      dl.dataset.url = m.download;
+    }
+    function closeModal(e){
+      document.getElementById('modalBack').style.display = 'none';
+    }
+    function closeModalEvent(e){ e.stopPropagation(); document.getElementById('modalBack').style.display = 'none'; }
+    function openInNew(){ const url = document.getElementById('modalDownload').dataset.url; if(!url || url.startsWith('#')){ alert('No download link set.'); return } window.open(url,'_blank') }
+
+    // upload stub
+    function openUpload(){
+      alert('To enable uploads you will need a server or a third-party form storage. For free: use GitHub/GitHub Releases, Google Drive (share link), or a simple Netlify form + GitHub.');
+    }
+
+    // util
+    function escapeHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') }
+
+    // initial render
+    renderGrid();
+
+    // keyboard shortcut: / to focus search
+    window.addEventListener('keydown', (e)=>{ if(e.key === '/') { e.preventDefault(); document.getElementById('search').focus(); } })
+
+  </script>
+
+  <!--
+    Deployment notes:
+    1. Save this file as `index.html`.
+    2. Edit the `mods` array in the <script> to add your mods. Replace download hashes (#replace...) with real URLs.
+    3. Host the file on GitHub Pages by creating a repo named `yourname.github.io` and pushing this file to the repo root.
+       - Alternatively upload to Netlify or Vercel as a static site.
+    4. For hosting mod ZIPs consider GitHub Releases (recommended), Google Drive direct links, Mega, or dedicated file hosts.
+
+    Tips:
+    - Use GitHub Releases to keep download links stable; put the release asset URL into the `download` field.
+    - If you want images, replace `thumb` text with <img src="..."> markup inside the card template and add image URLs to the objects.
+    - If you want user uploads, you'll need a simple backend (GitHub/GitLab uploads via PR, or a form + storage service like Formspree, Firebase Storage, or a tiny server on Render/Heroku).
+  -->
+
+</body>
+</html>
